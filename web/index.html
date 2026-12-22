@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Ultrassônico ESP32 • Telemetria Serial</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <div class="title-group">
+        <h1>ESP32 • HC-SR04 Monitor Ultrassônico</h1>
+        <p>Telemetria via Web Serial (115200 baud)</p>
+      </div>
+      <div class="actions">
+        <button id="btnAudio" class="secondary" type="button">Som PC: OFF</button>
+        <button id="btnConnect" type="button">Conectar USB</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="reading-cm">
+        <span id="valorCm">--.-</span><span class="unit">cm</span>
+      </div>
+      <div class="reading-m" id="valorM">--.-- m</div>
+    </section>
+
+    <div class="bar-wrap">
+      <div class="bar" id="barra"></div>
+    </div>
+
+    <section class="telemetry-grid">
+      <div class="tile">
+        <span class="label">Ciclo Bip / LED</span>
+        <strong id="intervaloTxt">-- ms</strong>
+      </div>
+      <div class="tile">
+        <span class="label">Pulso Visual</span>
+        <span class="pulse-indicator">
+          <span class="led-dot" id="ledVisual"></span>
+          <strong id="estadoPulso">Inativo</strong>
+        </span>
+      </div>
+    </section>
+
+    <footer class="status-bar">
+      <span id="msg">Aguardando porta serial...</span>
+      <span class="badge offline" id="badge">OFFLINE</span>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
